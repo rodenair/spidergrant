@@ -1,344 +1,892 @@
 <!doctype html>
-<html lang="en" data-edition="day">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twelve Cents — a field guide to the Amazing Spider-Man</title>
-<meta name="description" content="An unofficial field guide to Spider-Man, set as a newsprint broadsheet: the origin in eleven pages, the web-shooters to spec, a sortable rogues' ledger, and sixty-odd years of issue numbers.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2ece0">
+<title>Parker Access Co. — rope access, façade cleaning and inspection in Queens &amp; Manhattan</title>
+<meta name="description" content="Rope access façade cleaning, FISP inspection support, repairs at height and emergency retrieval for buildings from six to eighty storeys. No scaffold, no swing stage, no sidewalk shed. Forest Hills, Queens, since 1962.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f3f0">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo-normal-400-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/newsreader-normal-200-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<script>
-/* set the edition before first paint, so the page never flashes the wrong one */
-(function () {
-  try {
-    var saved = localStorage.getItem("twelve-cents:edition");
-    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.setAttribute("data-edition", saved || (dark ? "late" : "day"));
-  } catch (e) {}
-})();
+<link rel="stylesheet" href="assets/css/site.css">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Parker Access Co.">
+<meta property="og:title" content="Parker Access Co. — rope access, façade &amp; inspection">
+<meta property="og:description" content="Façade cleaning, FISP inspection support, repairs at height and emergency retrieval for buildings from six to eighty storeys. No scaffold, no swing stage, no sidewalk shed.">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Parker Access Co., with an elevation drawing of a tower rigged with two ropes.">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Parker Access Co.",
+  "description": "Rope access contractor: façade and glass cleaning, close-up inspection for FISP, repairs at height and emergency retrieval.",
+  "foundingDate": "1962",
+  "telephone": "+1-718-555-0162",
+  "email": "survey@parkeraccess.example",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "20 Ingram Street",
+    "addressLocality": "Forest Hills",
+    "addressRegion": "NY",
+    "postalCode": "11375",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "07:00",
+    "closes": "17:00"
+  }],
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Queens, New York" },
+    { "@type": "AdministrativeArea", "name": "Manhattan below 96th Street" },
+    { "@type": "AdministrativeArea", "name": "Downtown Brooklyn" }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Rope access services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Façade and glass cleaning" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Close-up façade inspection for FISP" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Repairs at height" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Emergency retrieval and rescue standby" } }
+    ]
+  }
+}
 </script>
-<link rel="stylesheet" href="assets/css/twelve-cents.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to the front page</a>
-<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="masthead">
-  <div class="wrap">
-    <p class="folio folio--top">
-      <span>Vol. I &middot; No. 15</span>
-      <span class="folio__mid">Forest Hills, New York</span>
-      <button class="edition-toggle" type="button" id="edition-toggle" aria-pressed="false">
-        <span class="edition-toggle__dot" aria-hidden="true"></span>
-        <span class="edition-toggle__label">Late edition</span>
+<header class="topbar">
+  <div class="topbar__strip">
+    <div class="shell topbar__strip-inner">
+      <p>Mon–Fri 07:00–17:00 · Crews on the wall 07:00–15:00</p>
+      <p>Emergency retrieval, 24 hours: <a href="tel:+17185550162">(718) 555-0162</a></p>
+    </div>
+  </div>
+  <div class="shell topbar__main">
+    <a class="mark" href="#top" aria-label="Parker Access Co., home">
+      <svg class="mark__glyph" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M20 3v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M8 3h24" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/>
+        <circle cx="20" cy="20" r="6.4" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M20 26.4V37M13 31l7 6 7-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="mark__type">
+        <b>Parker Access Co.</b>
+        <i>Rope access<span class="mark__tail"> &amp; façade</span> · est. 1962</i>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+        <span class="nav__bars" aria-hidden="true"></span> Menu
       </button>
-    </p>
-
-    <h1 class="wordmark">
-      <span class="visually-hidden">Twelve Cents</span>
-      <svg class="nameplate nameplate--wide" viewBox="0 0 1574 122" aria-hidden="true" focusable="false">
-        <text class="nameplate__plate nameplate__plate--c" x="0" y="112" textLength="753" lengthAdjust="spacingAndGlyphs">TWELVE</text>
-        <text class="nameplate__plate nameplate__plate--m" x="0" y="112" textLength="753" lengthAdjust="spacingAndGlyphs">TWELVE</text>
-        <text x="0" y="112" textLength="753" lengthAdjust="spacingAndGlyphs">TWELVE</text>
-        <g class="nameplate__spider" transform="translate(793 2) scale(1.72)">
-          <path d="M24 22 10 12M40 22l14-10M23 30 6 28M41 30l17-2M25 39 9 46M39 39l16 7M28 49 20 60M36 49l8 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="32" cy="22" rx="9" ry="10.5"/><ellipse cx="32" cy="42" rx="8" ry="10"/>
-        </g>
-        <text class="nameplate__plate nameplate__plate--c" x="943" y="112" textLength="631" lengthAdjust="spacingAndGlyphs">CENTS</text>
-        <text class="nameplate__plate nameplate__plate--m" x="943" y="112" textLength="631" lengthAdjust="spacingAndGlyphs">CENTS</text>
-        <text x="943" y="112" textLength="631" lengthAdjust="spacingAndGlyphs">CENTS</text>
-      </svg>
-      <svg class="nameplate nameplate--stack" viewBox="0 0 753 310" aria-hidden="true" focusable="false">
-        <text class="nameplate__plate nameplate__plate--c" x="0" y="112" textLength="753" lengthAdjust="spacingAndGlyphs">TWELVE</text>
-        <text x="0" y="112" textLength="753" lengthAdjust="spacingAndGlyphs">TWELVE</text>
-        <g class="nameplate__spider" transform="translate(346 122) scale(0.95)">
-          <path d="M24 22 10 12M40 22l14-10M23 30 6 28M41 30l17-2M25 39 9 46M39 39l16 7M28 49 20 60M36 49l8 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="32" cy="22" rx="9" ry="10.5"/><ellipse cx="32" cy="42" rx="8" ry="10"/>
-        </g>
-        <text class="nameplate__plate nameplate__plate--c" x="61" y="300" textLength="631" lengthAdjust="spacingAndGlyphs">CENTS</text>
-        <text x="61" y="300" textLength="631" lengthAdjust="spacingAndGlyphs">CENTS</text>
-      </svg>
-    </h1>
-
-    <p class="folio folio--bottom">
-      <span>A field guide to the Amazing Spider-Man</span>
-      <span class="folio__mid">Published irregularly</span>
-      <span>Price 12&cent;</span>
-    </p>
-
-    <nav class="index" aria-label="Sections">
-      <ol>
-        <li><a href="#origin"><i>I.</i> Origin</a></li>
-        <li><a href="#shooters"><i>II.</i> Web-shooters</a></li>
-        <li><a href="#rogues"><i>III.</i> Rogues</a></li>
-        <li><a href="#chronology"><i>IV.</i> Chronology</a></li>
-        <li><a href="#bullpen"><i>V.</i> Bullpen</a></li>
-        <li><a href="#inks"><i>VI.</i> Inks</a></li>
-        <li><a href="#notes">Notes</a></li>
-      </ol>
+      <ul id="nav-list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#method">How we work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#coverage">Coverage</a></li>
+        <li><a href="#crew">Crew</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
     </nav>
+
+    <a class="btn btn--solid topbar__cta" href="#survey">Book a survey</a>
   </div>
 </header>
 
 <main id="main">
+<div class="dropline-track">
+  <div class="dropline" aria-hidden="true"><span class="dropline__rope"></span></div>
+  <div class="descender" aria-hidden="true">
+    <svg viewBox="0 0 24 34" focusable="false">
+      <rect x="4.5" y="7" width="15" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 0v7M12 27v7" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="12" cy="17" r="3.4" fill="currentColor"/>
+    </svg>
+  </div>
 
-  <section class="lede" aria-labelledby="lede-head">
-    <canvas class="web-canvas" id="web-canvas" aria-hidden="true"></canvas>
-    <div class="wrap lede__wrap">
-      <p class="kicker">Front page, again</p>
-      <h2 class="banner" id="lede-head">
-        <span class="visually-hidden">Menace</span>
-        <svg class="banner__svg" viewBox="0 0 747 122" aria-hidden="true" focusable="false">
-          <defs>
-            <pattern id="benday" width="6.5" height="6.5" patternUnits="userSpaceOnUse">
-              <circle cx="0" cy="0" r="2.42"/><circle cx="6.5" cy="0" r="2.42"/>
-              <circle cx="0" cy="6.5" r="2.42"/><circle cx="6.5" cy="6.5" r="2.42"/>
-              <circle cx="3.25" cy="3.25" r="2.42"/>
-            </pattern>
-          </defs>
-          <text class="banner__plate" x="0" y="112" textLength="747" lengthAdjust="spacingAndGlyphs">MENACE</text>
-          <text class="banner__ink" x="0" y="112" textLength="747" lengthAdjust="spacingAndGlyphs">MENACE</text>
-        </svg>
-      </h2>
-      <div class="lede__deck">
-        <p>For sixty-odd years the <cite>Daily Bugle</cite> has run some version of that word over a photograph it bought from a teenager for forty dollars a shot. The teenager took the photographs of himself. Nobody at the paper ever asked how he got the angle.</p>
-        <p class="credit">Photographs by P. Parker, freelance. The web above is drawn to canvas at load, one strand at a time; drag a finger through it.</p>
+  <section class="hero" id="top">
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Queens &amp; Manhattan · IRATA-certified · sixty-three years</p>
+        <h1>We work on the outside of your building, hanging from two ropes.</h1>
+        <p class="hero__deck">Façade and glass cleaning, close-up inspection surveys, repairs at height and emergency retrieval — for buildings from six storeys to eighty. No scaffold. No swing stage. No sidewalk shed sitting outside your lobby for five months.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid btn--lg" href="#survey">Book a free roof survey</a>
+          <a class="btn btn--ghost btn--lg" href="tel:+17185550162">(718) 555-0162</a>
+        </div>
+        <ul class="hero__proof">
+          <li><b>1,240</b><span>buildings on the books</span></li>
+          <li><b>$5M</b><span>general liability cover</span></li>
+          <li><b>0</b><span>anchor failures since 1962</span></li>
+        </ul>
       </div>
+      <figure class="hero__figure">
+        <svg class="elevation" viewBox="0 0 500 600" role="img" aria-labelledby="elev-title elev-desc">
+        <title id="elev-title">Elevation drawing of a 31-storey tower rigged for rope access</title>
+        <desc id="elev-desc">A technical elevation of a tower with a setback crown. Two independent ropes run from load-tested roof anchors down the north face, with a technician at the seventh drop of twenty-four, and a four-metre exclusion zone marked at pavement level.</desc>
+        <rect class="el-strip" x="186" y="82" width="40" height="480"/>
+        <g class="el-hatch">
+        <path d="M20 590 L46 564"/>
+        <path d="M31 590 L57 564"/>
+        <path d="M42 590 L68 564"/>
+        <path d="M53 590 L79 564"/>
+        <path d="M64 590 L90 564"/>
+        <path d="M75 590 L101 564"/>
+        <path d="M86 590 L112 564"/>
+        <path d="M97 590 L123 564"/>
+        <path d="M108 590 L134 564"/>
+        <path d="M119 590 L145 564"/>
+        <path d="M130 590 L156 564"/>
+        <path d="M141 590 L167 564"/>
+        <path d="M152 590 L178 564"/>
+        <path d="M163 590 L189 564"/>
+        <path d="M174 590 L200 564"/>
+        <path d="M185 590 L211 564"/>
+        <path d="M196 590 L222 564"/>
+        <path d="M207 590 L233 564"/>
+        <path d="M218 590 L244 564"/>
+        <path d="M229 590 L255 564"/>
+        <path d="M240 590 L266 564"/>
+        <path d="M251 590 L277 564"/>
+        <path d="M262 590 L288 564"/>
+        <path d="M273 590 L299 564"/>
+        <path d="M284 590 L310 564"/>
+        <path d="M295 590 L321 564"/>
+        <path d="M306 590 L332 564"/>
+        <path d="M317 590 L343 564"/>
+        <path d="M328 590 L354 564"/>
+        <path d="M339 590 L365 564"/>
+        <path d="M350 590 L376 564"/>
+        <path d="M361 590 L387 564"/>
+        <path d="M372 590 L398 564"/>
+        <path d="M383 590 L409 564"/>
+        <path d="M394 590 L420 564"/>
+        <path d="M405 590 L431 564"/>
+        <path d="M416 590 L442 564"/>
+        <path d="M427 590 L453 564"/>
+        <path d="M438 590 L464 564"/>
+        <path d="M449 590 L475 564"/>
+        <path d="M460 590 L486 564"/>
+        </g>
+        <path class="el-ground" d="M20 562 H470"/>
+        <path class="el-mass" d="M74 74 H330 V562 H74 Z"/>
+        <path class="el-mass" d="M112 38 H292 V74 H112 Z"/>
+        <path class="el-parapet" d="M69 74 H335 V83 H69 Z"/>
+        <path class="el-parapet" d="M107 38 H297 V45 H107 Z"/>
+        <g class="el-glass">
+        <rect x="86" y="92" width="18" height="13"/>
+        <rect x="112" y="92" width="18" height="13"/>
+        <rect x="138" y="92" width="18" height="13"/>
+        <rect x="164" y="92" width="18" height="13"/>
+        <rect x="190" y="92" width="18" height="13"/>
+        <rect x="216" y="92" width="18" height="13"/>
+        <rect x="242" y="92" width="18" height="13"/>
+        <rect x="268" y="92" width="18" height="13"/>
+        <rect x="294" y="92" width="18" height="13"/>
+        <rect x="86" y="113" width="18" height="13"/>
+        <rect x="112" y="113" width="18" height="13"/>
+        <rect x="138" y="113" width="18" height="13"/>
+        <rect x="164" y="113" width="18" height="13"/>
+        <rect x="190" y="113" width="18" height="13"/>
+        <rect x="216" y="113" width="18" height="13"/>
+        <rect x="242" y="113" width="18" height="13"/>
+        <rect x="268" y="113" width="18" height="13"/>
+        <rect x="294" y="113" width="18" height="13"/>
+        <rect x="86" y="134" width="18" height="13"/>
+        <rect x="112" y="134" width="18" height="13"/>
+        <rect x="138" y="134" width="18" height="13"/>
+        <rect x="164" y="134" width="18" height="13"/>
+        <rect x="190" y="134" width="18" height="13"/>
+        <rect x="216" y="134" width="18" height="13"/>
+        <rect x="242" y="134" width="18" height="13"/>
+        <rect x="268" y="134" width="18" height="13"/>
+        <rect x="294" y="134" width="18" height="13"/>
+        <rect x="86" y="155" width="18" height="13"/>
+        <rect x="112" y="155" width="18" height="13"/>
+        <rect x="138" y="155" width="18" height="13"/>
+        <rect x="164" y="155" width="18" height="13"/>
+        <rect x="190" y="155" width="18" height="13"/>
+        <rect x="216" y="155" width="18" height="13"/>
+        <rect x="242" y="155" width="18" height="13"/>
+        <rect x="268" y="155" width="18" height="13"/>
+        <rect x="294" y="155" width="18" height="13"/>
+        <rect x="86" y="176" width="18" height="13"/>
+        <rect x="112" y="176" width="18" height="13"/>
+        <rect x="138" y="176" width="18" height="13"/>
+        <rect x="164" y="176" width="18" height="13"/>
+        <rect x="190" y="176" width="18" height="13"/>
+        <rect x="216" y="176" width="18" height="13"/>
+        <rect x="242" y="176" width="18" height="13"/>
+        <rect x="268" y="176" width="18" height="13"/>
+        <rect x="294" y="176" width="18" height="13"/>
+        <rect x="86" y="197" width="18" height="13"/>
+        <rect x="112" y="197" width="18" height="13"/>
+        <rect x="138" y="197" width="18" height="13"/>
+        <rect x="164" y="197" width="18" height="13"/>
+        <rect x="190" y="197" width="18" height="13"/>
+        <rect x="216" y="197" width="18" height="13"/>
+        <rect x="242" y="197" width="18" height="13"/>
+        <rect x="268" y="197" width="18" height="13"/>
+        <rect x="294" y="197" width="18" height="13"/>
+        <rect x="86" y="218" width="18" height="13"/>
+        <rect x="112" y="218" width="18" height="13"/>
+        <rect x="138" y="218" width="18" height="13"/>
+        <rect x="164" y="218" width="18" height="13"/>
+        <rect x="190" y="218" width="18" height="13"/>
+        <rect x="216" y="218" width="18" height="13"/>
+        <rect x="242" y="218" width="18" height="13"/>
+        <rect x="268" y="218" width="18" height="13"/>
+        <rect x="294" y="218" width="18" height="13"/>
+        <rect x="86" y="239" width="18" height="13"/>
+        <rect x="112" y="239" width="18" height="13"/>
+        <rect x="138" y="239" width="18" height="13"/>
+        <rect x="164" y="239" width="18" height="13"/>
+        <rect x="190" y="239" width="18" height="13"/>
+        <rect x="216" y="239" width="18" height="13"/>
+        <rect x="242" y="239" width="18" height="13"/>
+        <rect x="268" y="239" width="18" height="13"/>
+        <rect x="294" y="239" width="18" height="13"/>
+        <rect x="86" y="260" width="18" height="13"/>
+        <rect x="112" y="260" width="18" height="13"/>
+        <rect x="138" y="260" width="18" height="13"/>
+        <rect x="164" y="260" width="18" height="13"/>
+        <rect x="190" y="260" width="18" height="13"/>
+        <rect x="216" y="260" width="18" height="13"/>
+        <rect x="242" y="260" width="18" height="13"/>
+        <rect x="268" y="260" width="18" height="13"/>
+        <rect x="294" y="260" width="18" height="13"/>
+        <rect x="86" y="281" width="18" height="13"/>
+        <rect x="112" y="281" width="18" height="13"/>
+        <rect x="138" y="281" width="18" height="13"/>
+        <rect x="164" y="281" width="18" height="13"/>
+        <rect x="190" y="281" width="18" height="13"/>
+        <rect x="216" y="281" width="18" height="13"/>
+        <rect x="242" y="281" width="18" height="13"/>
+        <rect x="268" y="281" width="18" height="13"/>
+        <rect x="294" y="281" width="18" height="13"/>
+        <rect x="86" y="302" width="18" height="13"/>
+        <rect x="112" y="302" width="18" height="13"/>
+        <rect x="138" y="302" width="18" height="13"/>
+        <rect x="164" y="302" width="18" height="13"/>
+        <rect x="190" y="302" width="18" height="13"/>
+        <rect x="216" y="302" width="18" height="13"/>
+        <rect x="242" y="302" width="18" height="13"/>
+        <rect x="268" y="302" width="18" height="13"/>
+        <rect x="294" y="302" width="18" height="13"/>
+        <rect x="86" y="323" width="18" height="13"/>
+        <rect x="112" y="323" width="18" height="13"/>
+        <rect x="138" y="323" width="18" height="13"/>
+        <rect x="164" y="323" width="18" height="13"/>
+        <rect x="190" y="323" width="18" height="13"/>
+        <rect x="216" y="323" width="18" height="13"/>
+        <rect x="242" y="323" width="18" height="13"/>
+        <rect x="268" y="323" width="18" height="13"/>
+        <rect x="294" y="323" width="18" height="13"/>
+        <rect x="86" y="344" width="18" height="13"/>
+        <rect x="112" y="344" width="18" height="13"/>
+        <rect x="138" y="344" width="18" height="13"/>
+        <rect x="164" y="344" width="18" height="13"/>
+        <rect x="190" y="344" width="18" height="13"/>
+        <rect x="216" y="344" width="18" height="13"/>
+        <rect x="242" y="344" width="18" height="13"/>
+        <rect x="268" y="344" width="18" height="13"/>
+        <rect x="294" y="344" width="18" height="13"/>
+        <rect x="86" y="365" width="18" height="13"/>
+        <rect x="112" y="365" width="18" height="13"/>
+        <rect x="138" y="365" width="18" height="13"/>
+        <rect x="164" y="365" width="18" height="13"/>
+        <rect x="190" y="365" width="18" height="13"/>
+        <rect x="216" y="365" width="18" height="13"/>
+        <rect x="242" y="365" width="18" height="13"/>
+        <rect x="268" y="365" width="18" height="13"/>
+        <rect x="294" y="365" width="18" height="13"/>
+        <rect x="86" y="386" width="18" height="13"/>
+        <rect x="112" y="386" width="18" height="13"/>
+        <rect x="138" y="386" width="18" height="13"/>
+        <rect x="164" y="386" width="18" height="13"/>
+        <rect x="190" y="386" width="18" height="13"/>
+        <rect x="216" y="386" width="18" height="13"/>
+        <rect x="242" y="386" width="18" height="13"/>
+        <rect x="268" y="386" width="18" height="13"/>
+        <rect x="294" y="386" width="18" height="13"/>
+        <rect x="86" y="407" width="18" height="13"/>
+        <rect x="112" y="407" width="18" height="13"/>
+        <rect x="138" y="407" width="18" height="13"/>
+        <rect x="164" y="407" width="18" height="13"/>
+        <rect x="190" y="407" width="18" height="13"/>
+        <rect x="216" y="407" width="18" height="13"/>
+        <rect x="242" y="407" width="18" height="13"/>
+        <rect x="268" y="407" width="18" height="13"/>
+        <rect x="294" y="407" width="18" height="13"/>
+        <rect x="86" y="428" width="18" height="13"/>
+        <rect x="112" y="428" width="18" height="13"/>
+        <rect x="138" y="428" width="18" height="13"/>
+        <rect x="164" y="428" width="18" height="13"/>
+        <rect x="190" y="428" width="18" height="13"/>
+        <rect x="216" y="428" width="18" height="13"/>
+        <rect x="242" y="428" width="18" height="13"/>
+        <rect x="268" y="428" width="18" height="13"/>
+        <rect x="294" y="428" width="18" height="13"/>
+        <rect x="86" y="449" width="18" height="13"/>
+        <rect x="112" y="449" width="18" height="13"/>
+        <rect x="138" y="449" width="18" height="13"/>
+        <rect x="164" y="449" width="18" height="13"/>
+        <rect x="190" y="449" width="18" height="13"/>
+        <rect x="216" y="449" width="18" height="13"/>
+        <rect x="242" y="449" width="18" height="13"/>
+        <rect x="268" y="449" width="18" height="13"/>
+        <rect x="294" y="449" width="18" height="13"/>
+        <rect x="86" y="470" width="18" height="13"/>
+        <rect x="112" y="470" width="18" height="13"/>
+        <rect x="138" y="470" width="18" height="13"/>
+        <rect x="164" y="470" width="18" height="13"/>
+        <rect x="190" y="470" width="18" height="13"/>
+        <rect x="216" y="470" width="18" height="13"/>
+        <rect x="242" y="470" width="18" height="13"/>
+        <rect x="268" y="470" width="18" height="13"/>
+        <rect x="294" y="470" width="18" height="13"/>
+        <rect x="86" y="491" width="18" height="13"/>
+        <rect x="112" y="491" width="18" height="13"/>
+        <rect x="138" y="491" width="18" height="13"/>
+        <rect x="164" y="491" width="18" height="13"/>
+        <rect x="190" y="491" width="18" height="13"/>
+        <rect x="216" y="491" width="18" height="13"/>
+        <rect x="242" y="491" width="18" height="13"/>
+        <rect x="268" y="491" width="18" height="13"/>
+        <rect x="294" y="491" width="18" height="13"/>
+        <rect x="86" y="512" width="18" height="13"/>
+        <rect x="112" y="512" width="18" height="13"/>
+        <rect x="138" y="512" width="18" height="13"/>
+        <rect x="164" y="512" width="18" height="13"/>
+        <rect x="190" y="512" width="18" height="13"/>
+        <rect x="216" y="512" width="18" height="13"/>
+        <rect x="242" y="512" width="18" height="13"/>
+        <rect x="268" y="512" width="18" height="13"/>
+        <rect x="294" y="512" width="18" height="13"/>
+        <rect x="86" y="533" width="18" height="13"/>
+        <rect x="112" y="533" width="18" height="13"/>
+        <rect x="138" y="533" width="18" height="13"/>
+        <rect x="164" y="533" width="18" height="13"/>
+        <rect x="190" y="533" width="18" height="13"/>
+        <rect x="216" y="533" width="18" height="13"/>
+        <rect x="242" y="533" width="18" height="13"/>
+        <rect x="268" y="533" width="18" height="13"/>
+        <rect x="294" y="533" width="18" height="13"/>
+        </g>
+        <g class="el-glass">
+        <rect x="126" y="50" width="18" height="13"/>
+        <rect x="152" y="50" width="18" height="13"/>
+        <rect x="178" y="50" width="18" height="13"/>
+        <rect x="204" y="50" width="18" height="13"/>
+        <rect x="230" y="50" width="18" height="13"/>
+        <rect x="256" y="50" width="18" height="13"/>
+        </g>
+        <g class="el-floorline">
+        <path d="M74 88 H330"/>
+        <path d="M74 193 H330"/>
+        <path d="M74 298 H330"/>
+        <path d="M74 403 H330"/>
+        <path d="M74 508 H330"/>
+        </g>
+        <g class="el-rope">
+        <path d="M196 78 V556"/>
+        <path d="M214 78 V556"/>
+        </g>
+        <g class="el-anchor">
+        <rect x="191" y="68" width="10" height="10"/>
+        <rect x="209" y="68" width="10" height="10"/>
+        </g>
+        <g class="el-tech">
+        <path d="M196 312 H226"/>
+        <rect x="202" y="286" width="18" height="24" rx="5"/>
+        <circle cx="211" cy="277" r="7"/>
+        <path d="M204 312 L192 330 M218 312 L230 330"/>
+        <path d="M204 296 L186 288 M218 296 L236 290"/>
+        </g>
+        <path class="el-leader" d="M352 72 H340 L218 72"/>
+        <circle class="el-dot" cx="218" cy="72" r="2.4"/>
+        <text class="el-label" x="352" y="69">ROOF ANCHORS</text>
+        <text class="el-sub" x="352" y="82">pull-tested, 15 kN</text>
+        <path class="el-leader" d="M352 176 H340 L216 176"/>
+        <circle class="el-dot" cx="216" cy="176" r="2.4"/>
+        <text class="el-label" x="352" y="173">TWO LINES</text>
+        <text class="el-sub" x="352" y="186">independent, per tech</text>
+        <path class="el-leader" d="M352 300 H340 L237 296"/>
+        <circle class="el-dot" cx="237" cy="296" r="2.4"/>
+        <text class="el-label" x="352" y="297">DROP 07 / 24</text>
+        <text class="el-sub" x="352" y="310">north elevation</text>
+        <path class="el-leader" d="M352 524 H340 L230 552"/>
+        <circle class="el-dot" cx="230" cy="552" r="2.4"/>
+        <text class="el-label" x="352" y="521">EXCLUSION ZONE</text>
+        <text class="el-sub" x="352" y="534">4 m, moves with crew</text>
+        <g class="el-dim">
+        <path d="M46 74 V562"/>
+        <path d="M40 74 H52 M40 562 H52"/>
+        <path class="el-arrow" d="M46 74 l-4 8 h8 z"/>
+        <path class="el-arrow" d="M46 562 l-4 -8 h8 z"/>
+        </g>
+        <text class="el-label" transform="translate(32 318) rotate(-90)" text-anchor="middle">94 m &#183; 31 STOREYS</text>
+        <g class="el-dim">
+        <path d="M74 578 H134"/>
+        <path d="M74 574 V582 M104 576 V582 M134 574 V582"/>
+        </g>
+        <text class="el-sub" x="142" y="582">0 &#8212; 10 &#8212; 20 m</text>
+        </svg>
+        <figcaption>Typical rigging: two independent lines per technician, anchors load-tested at 15 kN, one elevation worked at a time so only one side of the building is affected on any day.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <div class="wrap">
-    <hr class="rule rule--double">
-  </div>
+  <section class="band band--credentials" aria-label="Credentials">
+    <div class="shell credentials">
+      <dl>
+        <div><dt>Licence</dt><dd>NYC DCWP #1962-AF</dd></div>
+        <div><dt>Certification</dt><dd>IRATA Level 3 supervision on every job</dd></div>
+        <div><dt>Insurance</dt><dd>$5M liability · $2M excess · WC in force</dd></div>
+        <div><dt>Founded</dt><dd>Forest Hills, Queens, 1962</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  <section class="chapter" id="origin" aria-labelledby="origin-head">
-    <div class="wrap grid">
-      <p class="chapter__num" aria-hidden="true">I</p>
-      <h2 class="chapter__head" id="origin-head">The origin, in eleven pages</h2>
-      <p class="standfirst">Marvel had already decided to cancel the book it appeared in.</p>
+  <section class="section" id="services">
+    <div class="shell">
+      <header class="section__head">
+        <p class="section__num">01</p>
+        <h2>Four things, done properly</h2>
+        <p class="section__deck">We are a rope access contractor. That is the whole business. Everything below happens on rope, above the second floor, on the outside of the wall.</p>
+      </header>
 
-      <div class="columns">
-        <p class="drop"><em>Amazing Fantasy</em> #15 went on sale in the summer of 1962 with a cover price of twelve cents and a cancellation notice already written. It is an anthology: eleven pages of Spider-Man near the front, then three science-fiction shorts about men who meet aliens and regret it.<sup><a href="#note-1" id="ref-1">1</a></sup> Stan Lee wrote the script. Steve Ditko drew it and designed the suit — full mask, webbing over the whole head, no skin showing anywhere. That decision is the character. Because you cannot see a face, the man under it can be fifteen and weigh a hundred and forty pounds, and the reader will accept it.</p>
+      <ol class="services">
+        <li>
+          <p class="services__idx">S-01</p>
+          <div class="services__body">
+            <h3>Façade &amp; glass cleaning</h3>
+            <p>Every exterior surface below the parapet: vision glass, spandrel, curtain wall, terracotta, cast stone, metal panel. Most buildings take two visits a year. North of forty storeys we recommend quarterly, because soiling on the upper third is wind-driven and does not wait for spring.</p>
+            <ul class="tags"><li>Pure-water systems</li><li>Bird soiling</li><li>Post-construction clean</li><li>Signage &amp; glazing seals</li></ul>
+          </div>
+          <p class="services__price"><b>from $1,900</b><span>per visit, 6–12 storeys</span></p>
+        </li>
+        <li>
+          <p class="services__idx">S-02</p>
+          <div class="services__body">
+            <h3>Close-up inspection for FISP</h3>
+            <p>Local Law 11 requires a hands-on look at the wall every five years. We get your engineer to that wall, or we photograph and map it for them: every drop logged to floor and grid line, defects marked on elevation, delivered as an evidence pack the QEWI can sign against.</p>
+            <p class="services__note"><b>We are not the QEWI.</b> We don't file your report and we won't pretend we can. We work for the engineer who does, and we'll recommend three if you don't have one.</p>
+          </div>
+          <p class="services__price"><b>from $4,800</b><span>12-drop survey, incl. pack</span></p>
+        </li>
+        <li>
+          <p class="services__idx">S-03</p>
+          <div class="services__body">
+            <h3>Repairs at height</h3>
+            <p>Sealant replacement, repointing, anchor installation and pull-testing, bird netting and deterrent, light fixture and camera replacement, banner and signage rigging, leak investigation with a hose test and someone actually watching from inside.</p>
+            <ul class="tags"><li>Anchor pull tests</li><li>Sealant &amp; pointing</li><li>Netting</li><li>Leak tracing</li></ul>
+          </div>
+          <p class="services__price"><b>quoted</b><span>after survey — we don't guess</span></p>
+        </li>
+        <li>
+          <p class="services__idx">S-04</p>
+          <div class="services__body">
+            <h3>Emergency retrieval &amp; standby</h3>
+            <p>A stuck swing stage, a failed davit, a crew that cannot get down, a dropped tool and a closed sidewalk. We hold a two-hour response across our coverage area and a forty-minute one in Midtown. We also sit standby for other contractors' work, which is cheaper than the alternative and your insurer will ask.</p>
+          </div>
+          <p class="services__price"><b>$1,900</b><span>per standby day</span></p>
+        </li>
+      </ol>
 
-        <p>Jack Kirby penciled a cover. Ditko redrew the figure before it went to press, which tells you roughly everything about how that office worked.</p>
-
-        <p>The plot is deliberately unheroic. A bitten boy discovers he can stick to walls and immediately does the sensible teenage thing: he books a television spot, has a costume run up, and starts earning. When a burglar sprints past him in a corridor he lets the man go, because stopping him is not his job and nobody is paying. Days later the same burglar shoots his uncle in his own house.</p>
-
-        <p>The last panel is a long shot of a boy walking away down an alley, small in the frame, and a caption box no character speaks aloud:</p>
-
-        <figure class="pull">
-          <blockquote><p>&hellip;with great power there must also come &mdash; great responsibility!</p></blockquote>
-          <figcaption>Closing caption, <cite>Amazing Fantasy</cite> #15. It is narration, not dialogue. Uncle Ben never says it on the page &mdash; not in 1962, not once.<sup><a href="#note-2" id="ref-2">2</a></sup></figcaption>
-        </figure>
-
-        <p>Six months later the character got his own title. Ditko drew thirty-eight issues of it, fell out with Lee over who was actually plotting the book, walked out in 1966, and never drew the character again for them. He gave no interviews about it worth the name. He was right about the mask.</p>
-      </div>
-
-      <aside class="margin-note">
-        <p><b>On the credit.</b> Lee and Ditko spent the next fifty years disagreeing in print about who came up with what. Both accounts are self-serving. Both are probably partly true, which is how the Marvel method worked: the writer gave a premise, the artist built the story out of it, the writer put the words in afterward and signed first.</p>
-        <dl class="stat">
-          <div><dt>Cover price</dt><dd>12&cent;</dd></div>
-          <div><dt>Pages in the issue</dt><dd>36</dd></div>
-          <div><dt>Pages that were his</dt><dd>11</dd></div>
-          <div><dt>Issues Ditko drew</dt><dd>38</dd></div>
-        </dl>
+      <aside class="notdo">
+        <h3>What we don't do</h3>
+        <p>Interiors. Roofing. Pressure washing on landmarked brick — it takes the face off. Anything at all in sustained wind above 25 mph at roof level, or lightning within ten miles, or ice on the parapet. When we stand down for weather we come back and you are not billed for the day we didn't work.</p>
       </aside>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <section class="section section--dark" id="method">
+    <div class="shell">
+      <header class="section__head">
+        <p class="section__num">02</p>
+        <h2>How a job actually runs</h2>
+        <p class="section__deck">Four stages. The first one is free and takes forty-five minutes.</p>
+      </header>
 
-  <section class="chapter" id="shooters" aria-labelledby="shooters-head">
-    <div class="wrap grid">
-      <p class="chapter__num" aria-hidden="true">II</p>
-      <h2 class="chapter__head" id="shooters-head">The web-shooters, to spec</h2>
-      <p class="standfirst">The most engineer-brained detail in the character is the trigger.</p>
-
-      <div class="grid__split">
-        <div class="columns columns--two">
-          <p>The spider bite hands over the wall-crawling, the strength and the early-warning system at the base of the skull. It does not hand over the webbing. A high-school student mixes that himself, in a school lab, out of a shear-thinning polymer he never fully writes down, and builds the delivery hardware into two wristbands on a machine-shop bench.</p>
-          <p>Note the firing action. Ditko drew a palm trigger that needs the middle and ring fingers pressed flat against it — a grip your hand does not fall into by accident, which is the point. A boy who has just gained a nervous system that fires before he can think about it built a weapon that cannot go off when he flinches.</p>
-          <p>The rest of the design is unglamorous in the way real equipment is. It runs out. It runs out at altitude, over traffic, mid-arc, roughly once a year, and he has to solve the next four seconds with something else.</p>
-        </div>
-
-        <div class="spec">
-          <h3 class="spec__head">Fluid &amp; hardware</h3>
-          <dl class="spec__list">
-            <div><dt>Tensile strength</dt><dd>≈ 120 lb / mm<sup>2</sup></dd></div>
-            <div><dt>Cartridge pressure</dt><dd>300 psi</dd></div>
-            <div><dt>Carried</dt><dd>Belt bandolier, spares in the boot</dd></div>
-            <div><dt>Trigger</dt><dd>Two-finger palm plate</dd></div>
-            <div><dt>Emitter</dt><dd>Line, net, sheet, glob</dd></div>
-            <div><dt>Dissolves in</dt><dd>≈ 1 hour<sup><a href="#note-3" id="ref-3">3</a></sup></dd></div>
-            <div><dt>Known failure</dt><dd>Empty, at height, in weather</dd></div>
-          </dl>
-          <p class="spec__foot">Figures as published in the <cite>Official Handbook of the Marvel Universe</cite>. Physics has opinions about the rest.</p>
-        </div>
-      </div>
+      <ol class="method">
+        <li>
+          <p class="method__step">Stage 1</p>
+          <h3>Roof survey</h3>
+          <p>One of us walks your roof and your sidewalk. We look at the parapet, existing anchors, the coping, the setbacks and where the public has to walk. You get a written scope and a number within three days.</p>
+          <p class="method__meta">45 minutes · free within coverage</p>
+        </li>
+        <li>
+          <p class="method__step">Stage 2</p>
+          <h3>Rigging plan</h3>
+          <p>Anchors identified and pull-tested to 15 kN, two independent lines per technician, rescue plan written for your specific roof. It comes as a drawing you can hand to your insurer, because they will ask for it.</p>
+          <p class="method__meta">Issued before any rope leaves the van</p>
+        </li>
+        <li>
+          <p class="method__step">Stage 3</p>
+          <h3>Drops</h3>
+          <p>We work top-down, one elevation at a time, between 07:00 and 15:00. A small exclusion zone follows the working strip along the sidewalk and moves with us. Tenants on the other three sides never know we're there.</p>
+          <p class="method__meta">Notice letter for tenants supplied</p>
+        </li>
+        <li>
+          <p class="method__step">Stage 4</p>
+          <h3>Sign-off</h3>
+          <p>Photographs of every drop, defects logged against floor and grid line, anything we found that isn't ours flagged in writing. Invoice inside five working days, with the drop count on it so you can check the arithmetic.</p>
+          <p class="method__meta">Records kept seven years</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <section class="section" id="pricing">
+    <div class="shell">
+      <header class="section__head">
+        <p class="section__num">03</p>
+        <h2>What it costs</h2>
+        <p class="section__deck">Published, because the alternative is three phone calls before anybody says a number. Ranges assume all four elevations and standard glass or spandrel.</p>
+      </header>
 
-  <section class="chapter" id="rogues" aria-labelledby="rogues-head">
-    <div class="wrap grid">
-      <p class="chapter__num" aria-hidden="true">III</p>
-      <h2 class="chapter__head" id="rogues-head">The rogues' ledger</h2>
-      <p class="standfirst">Sixteen entries. Fourteen of them were on the stands inside five years.</p>
+      <div class="pricing">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Price bands by building height">
+          <table class="table">
+            <caption class="sr-only">Indicative prices by building height</caption>
+            <thead>
+              <tr><th scope="col">Building</th><th scope="col">Drops</th><th scope="col">Clean, per visit</th><th scope="col">FISP survey</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">6–12 storeys</th><td>16–24</td><td>$1,900 – $3,400</td><td>$4,800</td></tr>
+              <tr><th scope="row">13–30 storeys</th><td>24–44</td><td>$3,400 – $8,600</td><td>$6,500</td></tr>
+              <tr><th scope="row">31–60 storeys</th><td>40–64</td><td>$8,600 – $15,500</td><td>$11,000</td></tr>
+              <tr><th scope="row">60 storeys and up</th><td>on survey</td><td>from $15,500</td><td>on survey</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      <div class="ledger-controls">
-        <p class="ledger-controls__hint">Click a column head to sort. Sorted by <span id="sort-state">first appearance</span>.</p>
-        <p class="ledger-controls__live" role="status" aria-live="polite" id="sort-live"></p>
+        <ul class="pricing__notes">
+          <li>Add 15% for terracotta, cast stone or anything landmarked. It is slower and it has to be.</li>
+          <li>Winter work is the same rate. We simply complete fewer drops a day, and the total reflects that.</li>
+          <li>Annual contracts are billed monthly at no premium. There is no discount for signing one either; we'd rather you stayed because the work is good.</li>
+        </ul>
       </div>
 
-      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="rogues-head">
-        <table class="ledger">
-          <caption class="visually-hidden">Spider-Man villains with real name, first appearance, cover date, creators and a note</caption>
+      <form class="estimator" id="estimator" novalidate>
+        <div class="estimator__head">
+          <h3>Rough it out yourself</h3>
+          <p>The same arithmetic we use on the survey. It will be within about fifteen per cent of the written quote, and it is not one.</p>
+        </div>
+
+        <div class="estimator__fields">
+          <p class="field">
+            <label for="est-storeys">Storeys above ground</label>
+            <input type="number" id="est-storeys" name="storeys" min="6" max="110" step="1" value="22" inputmode="numeric">
+          </p>
+          <p class="field">
+            <label for="est-elevations">Elevations to work</label>
+            <select id="est-elevations" name="elevations">
+              <option value="1">One side</option>
+              <option value="2">Two sides</option>
+              <option value="3">Three sides</option>
+              <option value="4" selected>All four</option>
+            </select>
+          </p>
+          <p class="field">
+            <label for="est-footprint">Footprint</label>
+            <select id="est-footprint" name="footprint">
+              <option value="5">Narrow — under 20 m wide</option>
+              <option value="10" selected>Standard — 20 to 40 m</option>
+              <option value="16">Wide — over 40 m</option>
+            </select>
+          </p>
+          <p class="field">
+            <label for="est-service">Work</label>
+            <select id="est-service" name="service">
+              <option value="clean" selected>Façade &amp; glass clean</option>
+              <option value="fisp">FISP inspection survey</option>
+              <option value="repair">Repairs at height</option>
+            </select>
+          </p>
+        </div>
+
+        <output class="estimator__out" id="est-out" for="est-storeys est-elevations est-footprint est-service">
+          <span class="estimator__label">Indicative</span>
+          <span class="estimator__figure" id="est-figure">$5,000 – $6,800</span>
+          <span class="estimator__detail" id="est-detail">40 drops · about 6 working days · one crew of three</span>
+        </output>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="coverage">
+    <div class="shell">
+      <header class="section__head">
+        <p class="section__num">04</p>
+        <h2>Where we go, and how fast</h2>
+        <p class="section__deck">Standby means a van with two technicians and a rescue kit. Emergency is the time from your call to a rope on your parapet, on a weekday.</p>
+      </header>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Coverage area and response times">
+        <table class="table table--coverage">
+          <caption class="sr-only">Coverage areas with standby and emergency response times</caption>
           <thead>
-            <tr>
-              <th scope="col"><button type="button" data-key="name">Billed as</button></th>
-              <th scope="col"><button type="button" data-key="real">Named</button></th>
-              <th scope="col" aria-sort="ascending"><button type="button" data-key="order">First seen</button></th>
-              <th scope="col"><button type="button" data-key="date">Cover date</button></th>
-              <th scope="col"><button type="button" data-key="by">Drawn up by</button></th>
-              <th scope="col" class="col-note">Note</th>
-            </tr>
+            <tr><th scope="col">Area</th><th scope="col">Standby</th><th scope="col">Emergency</th><th scope="col">Routine booking</th></tr>
           </thead>
-          <tbody id="ledger-body">
-            <tr data-order="1" data-date="1963-03"><td>Chameleon</td><td>Dmitri Smerdyakov</td><td>ASM #1</td><td>Mar 1963</td><td>Lee &amp; Ditko</td><td>A man in a mask, on page one of a book about a man in a mask.</td></tr>
-            <tr data-order="2" data-date="1963-05"><td>Vulture</td><td>Adrian Toomes</td><td>ASM #2</td><td>May 1963</td><td>Lee &amp; Ditko</td><td>Retired electronics engineer. Beaten by a gadget built at a kitchen table.</td></tr>
-            <tr data-order="3" data-date="1963-07"><td>Doctor Octopus</td><td>Otto Octavius</td><td>ASM #3</td><td>Jul 1963</td><td>Lee &amp; Ditko</td><td>The first fight Peter loses outright, and the best silhouette Ditko ever built.</td></tr>
-            <tr data-order="4" data-date="1963-09"><td>Sandman</td><td>Flint Marko</td><td>ASM #4</td><td>Sep 1963</td><td>Lee &amp; Ditko</td><td>Defeated with a vacuum cleaner. Nobody has ever let him forget it.</td></tr>
-            <tr data-order="6" data-date="1963-11"><td>Lizard</td><td>Curt Connors</td><td>ASM #6</td><td>Nov 1963</td><td>Lee &amp; Ditko</td><td>The only rogue whose cure is the plot rather than the punch.</td></tr>
-            <tr data-order="9" data-date="1964-02"><td>Electro</td><td>Max Dillon</td><td>ASM #9</td><td>Feb 1964</td><td>Lee &amp; Ditko</td><td>Green and yellow starburst mask. Sixty years of redesigns, none better.</td></tr>
-            <tr data-order="13" data-date="1964-06"><td>Mysterio</td><td>Quentin Beck</td><td>ASM #13</td><td>Jun 1964</td><td>Lee &amp; Ditko</td><td>A special-effects man who went into crime. The fishbowl is correct.</td></tr>
-            <tr data-order="14" data-date="1964-07"><td>Green Goblin</td><td>Norman Osborn</td><td>ASM #14</td><td>Jul 1964</td><td>Lee &amp; Ditko</td><td>Face withheld until #39 &mdash; by which point Ditko had already gone.</td></tr>
-            <tr data-order="15" data-date="1964-08"><td>Kraven the Hunter</td><td>Sergei Kravinoff</td><td>ASM #15</td><td>Aug 1964</td><td>Lee &amp; Ditko</td><td>Arrives wearing a lion. Takes twenty-three years to become a tragedy.</td></tr>
-            <tr data-order="20" data-date="1965-01"><td>Scorpion</td><td>Mac Gargan</td><td>ASM #20</td><td>Jan 1965</td><td>Lee &amp; Ditko</td><td>Commissioned and paid for by J. Jonah Jameson. He never quite lives it down either.</td></tr>
-            <tr data-order="41" data-date="1966-10"><td>Rhino</td><td>Aleksei Sytsevich</td><td>ASM #41</td><td>Oct 1966</td><td>Lee &amp; Romita Sr.</td><td>Cannot be talked out of a wall, or into one.</td></tr>
-            <tr data-order="46" data-date="1967-03"><td>Shocker</td><td>Herman Schultz</td><td>ASM #46</td><td>Mar 1967</td><td>Lee &amp; Romita Sr.</td><td>The quilting is padding against his own gauntlets. Most practical suit in the book.</td></tr>
-            <tr data-order="50" data-date="1967-07"><td>Kingpin</td><td>Wilson Fisk</td><td>ASM #50</td><td>Jul 1967</td><td>Lee &amp; Romita Sr.</td><td>Walks in during the issue where Peter quits. Reads as a weather system.</td></tr>
-            <tr data-order="238" data-date="1983-03"><td>Hobgoblin</td><td>withheld</td><td>ASM #238</td><td>Mar 1983</td><td>Stern &amp; Romita Jr.</td><td>Roger Stern's identity puzzle, later answered by other hands, badly, twice.</td></tr>
-            <tr data-order="300" data-date="1988-05"><td>Venom</td><td>Eddie Brock</td><td>ASM #300</td><td>May 1988</td><td>Michelinie &amp; McFarlane</td><td>The suit arrives in 1984; the man inside it turns up four years later.</td></tr>
-            <tr data-order="361" data-date="1992-04"><td>Carnage</td><td>Cletus Kasady</td><td>ASM #361</td><td>Apr 1992</td><td>Michelinie &amp; Bagley</td><td>The entire 1990s compressed into one character.<sup><a href="#note-4" id="ref-4">4</a></sup></td></tr>
+          <tbody>
+            <tr><th scope="row">Forest Hills, Rego Park, Kew Gardens</th><td>2 hrs</td><td class="fast">15 min</td><td>1–2 weeks</td></tr>
+            <tr><th scope="row">Long Island City, Astoria, Sunnyside</th><td>2 hrs</td><td class="fast">25 min</td><td>2 weeks</td></tr>
+            <tr><th scope="row">Midtown &amp; Financial District</th><td>2 hrs</td><td class="fast">40 min</td><td>4–8 weeks</td></tr>
+            <tr><th scope="row">Downtown Brooklyn &amp; DUMBO</th><td>2 hrs</td><td>45 min</td><td>3 weeks</td></tr>
+            <tr><th scope="row">Upper West &amp; Upper East, below 96th</th><td>2 hrs</td><td>50 min</td><td>4 weeks</td></tr>
+            <tr><th scope="row">Jersey City waterfront</th><td>next day</td><td>—</td><td>by arrangement</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="coverage__note">We don't take routine work above 96th Street or east of the Van Wyck; the travel makes the day too short to be worth your money. Ask anyway. Sometimes the answer is yes.</p>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <section class="section" id="clients">
+    <div class="shell">
+      <header class="section__head">
+        <p class="section__num">05</p>
+        <h2>What building managers say</h2>
+        <p class="section__deck">Including the one who has been complaining since 1963.</p>
+      </header>
 
-  <section class="chapter" id="chronology" aria-labelledby="chron-head">
-    <div class="wrap grid">
-      <p class="chapter__num" aria-hidden="true">IV</p>
-      <h2 class="chapter__head" id="chron-head">Sixty-odd years, in issue numbers</h2>
-      <p class="standfirst">The dates below are cover dates, which ran two to three months ahead of the newsstand.</p>
+      <div class="quotes">
+        <figure class="quote">
+          <p class="stars" aria-label="Five out of five">★★★★★</p>
+          <blockquote><p>They did the north elevation of a thirty-four storey curtain wall in four days and I did not get a single tenant complaint, which has never happened here before.</p></blockquote>
+          <figcaption><b>Marisol Reyes</b><span>Property Manager, Corliss Tower, Long Island City</span></figcaption>
+        </figure>
 
-      <ol class="chron">
-        <li><p class="chron__when">Aug<span>1962</span></p><div><h3>Amazing Fantasy #15</h3><p>Eleven pages in a book already scheduled for the axe. It sells. Marvel notices roughly one issue too late to keep the title alive.</p></div></li>
-        <li><p class="chron__when">Mar<span>1963</span></p><div><h3>The Amazing Spider-Man #1</h3><p>He tries to join the Fantastic Four, mainly for the salary. There is no salary. It is the funniest and most honest scene in early Marvel.</p></div></li>
-        <li><p class="chron__when">Feb<span>1966</span></p><div><h3>ASM #33 &mdash; three pages of lifting</h3><p>Pinned under collapsed machinery in a flooding lab, with the antidote his aunt needs inches away. Ditko spends three pages on a boy deciding to stand up. Nothing in the genre has beaten it since.</p></div></li>
-        <li><p class="chron__when">Nov<span>1966</span></p><div><h3>ASM #42, final panel</h3><p>Romita finally shows Mary Jane's face in a doorway: <q>Face it, tiger&hellip; you just hit the jackpot!</q> Two issues of build-up, one panel of payoff.</p></div></li>
-        <li><p class="chron__when">Jul<span>1967</span></p><div><h3>ASM #50 &mdash; <q>Spider-Man No More!</q></h3><p>The suit goes in a trash can in an alley and Romita draws it from above. Every adaptation since has restaged this shot.</p></div></li>
-        <li><p class="chron__when">Jun<span>1973</span></p><div><h3>ASM #121 &mdash; the bridge</h3><p>Conway and Kane kill Gwen Stacy, and put a small <b>snap</b> sound effect beside her neck at the end of his own web line. Readers argued about who was responsible for thirty years. That was the point.</p></div></li>
-        <li><p class="chron__when">Jul<span>1984</span></p><div><h3>Secret Wars #8 &mdash; the black suit</h3><p>Bought as an idea from a reader for a reported few hundred dollars, drawn up by Mike Zeck, and initially just a costume change. It takes four years to grow teeth.<sup><a href="#note-5" id="ref-5">5</a></sup></p></div></li>
-        <li><p class="chron__when">1987</p><div><h3>Kraven's Last Hunt</h3><p>Six parts, across three monthly titles, in which the hero is shot, buried, and absent for most of it. DeMatteis and Zeck got a Russian novel past a licensing department.</p></div></li>
-        <li><p class="chron__when">May<span>1988</span></p><div><h3>ASM #300</h3><p>McFarlane draws Venom with a tongue and a grin the printing process could barely hold, and the 1990s begin two years early.</p></div></li>
-        <li><p class="chron__when">Aug<span>2011</span></p><div><h3>Ultimate Fallout #4</h3><p>Miles Morales, by Bendis and Pichelli. Thirteen years later most people under twenty draw the mask with his eyes.</p></div></li>
-        <li><p class="chron__when">Dec<span>2018</span></p><div><h3>Into the Spider-Verse</h3><p>The first film to put the <em>printing</em> on screen: halftone dots, off-register plates, Ben-Day skies. Half the design decisions on this page are stolen from it, and the other half from the newsprint it was imitating.</p></div></li>
-        <li><p class="chron__when">Now</p><div><h3>Still about twenty-three</h3><p>He has been in his twenties since the Johnson administration. Aunt May has died at least once. The rent remains unpaid.</p></div></li>
-      </ol>
+        <figure class="quote">
+          <p class="stars" aria-label="Five out of five">★★★★★</p>
+          <blockquote><p>The FISP photographs came back mapped to floor and grid line. Our engineer said it was the cleanest evidence pack she'd been handed in fifteen years, and she is not a generous woman.</p></blockquote>
+          <figcaption><b>Danny Okonkwo</b><span>Resident Manager, 411 Hudson Street</span></figcaption>
+        </figure>
+
+        <figure class="quote quote--bad">
+          <p class="stars" aria-label="One out of five">★<span>☆☆☆☆</span></p>
+          <blockquote><p>Too fast. Nobody works that fast without cutting something. I have asked for the crew list four times and I intend to ask again.</p></blockquote>
+          <figcaption><b>J. Jonah Jameson</b><span>Publisher, the Daily Bugle Building</span></figcaption>
+          <p class="quote__reply"><b>Our reply.</b> Mr Jameson has been a customer since 1963 and has never once paid an invoice late. The crew list is on page two of the rigging plan, and we have sent it four times.</p>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <section class="section section--tint" id="crew">
+    <div class="shell">
+      <header class="section__head">
+        <p class="section__num">06</p>
+        <h2>The crew</h2>
+        <p class="section__deck">Eleven people. These five are the ones you'll deal with.</p>
+      </header>
 
-  <section class="chapter" id="bullpen" aria-labelledby="bullpen-head">
-    <div class="wrap grid">
-      <p class="chapter__num" aria-hidden="true">V</p>
-      <h2 class="chapter__head" id="bullpen-head">The bullpen</h2>
-      <p class="standfirst">Credited here the way a masthead credits people: by what they did, in the order they did it.</p>
-
-      <ul class="bullpen">
-        <li><b>Stan Lee</b><i>Script, 1962&ndash;72</i><p>Gave him money troubles, a sick relative and a paying job he hated. The soap opera was the innovation, not the powers.</p></li>
-        <li><b>Steve Ditko</b><i>Art &amp; plot, 1962&ndash;66</i><p>Designed the mask, the web pattern, the underarm webbing and the whole thin, nervous body language. Left over credit and never returned.</p></li>
-        <li><b>John Romita Sr.</b><i>Art, 1966&ndash;73</i><p>Made him handsome and the book a hit. Everything commercially recognisable about Spider-Man is Romita's version of Ditko's idea.</p></li>
-        <li><b>Gerry Conway</b><i>Script, 1972&ndash;75</i><p>Took the biggest swing in the character's history at twenty-one years old.</p></li>
-        <li><b>Gil Kane</b><i>Art, 1970&ndash;73</i><p>Drew figures like a fight photographer: low angle, mid-motion, teeth showing.</p></li>
-        <li><b>Mike Zeck &amp; J. M. DeMatteis</b><i>1987</i><p>Proved the book could hold a genuinely literary six-parter without breaking.</p></li>
-        <li><b>David Michelinie &amp; Todd McFarlane</b><i>1988&ndash;90</i><p>Rewired the visual grammar: spaghetti webs, contorted crouches, splash pages as posters.</p></li>
-        <li><b>Brian Michael Bendis &amp; Sara Pichelli</b><i>2011&ndash;</i><p>Built a second Spider-Man who did not need the first one to be gone for long to work.</p></li>
+      <ul class="crew">
+        <li>
+          <p class="crew__init" aria-hidden="true">PP</p>
+          <h3>Peter Parker</h3>
+          <p class="crew__role">Founder · IRATA Level 3</p>
+          <p>Started the company with one rope he tied himself and a bucket. Sixty-three years on he still takes two drops a week, about which our insurer has expressed a view.</p>
+        </li>
+        <li>
+          <p class="crew__init" aria-hidden="true">MP</p>
+          <h3>May Parker</h3>
+          <p class="crew__role">Scheduling &amp; accounts</p>
+          <p>Runs the diary and the invoices. If your date moved, she moved it, and she had a reason she will happily give you.</p>
+        </li>
+        <li>
+          <p class="crew__init" aria-hidden="true">AO</p>
+          <h3>Anika Osei</h3>
+          <p class="crew__role">Operations lead · IRATA Level 3</p>
+          <p>Writes every rigging plan that leaves this office. Has never had an anchor fail a pull test on her watch, and takes that personally.</p>
+        </li>
+        <li>
+          <p class="crew__init" aria-hidden="true">MM</p>
+          <h3>Miles Morales</h3>
+          <p class="crew__role">Technician · IRATA Level 2</p>
+          <p>Joined in 2011 as a summer hand and never left. Fastest descent on the crew and, unrelatedly, the tidiest kit.</p>
+        </li>
+        <li>
+          <p class="crew__init" aria-hidden="true">BR</p>
+          <h3>Ben Reilly</h3>
+          <p class="crew__role">Technician · IRATA Level 2 · rescue lead</p>
+          <p>Runs our rescue drills, quarterly, in the rain, whether anyone wants to or not. This is why the standby service exists.</p>
+        </li>
       </ul>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule"></div>
+  <section class="section" id="faq">
+    <div class="shell faq-shell">
+      <header class="section__head">
+        <p class="section__num">07</p>
+        <h2>Questions we get every week</h2>
+      </header>
 
-  <section class="chapter" id="inks" aria-labelledby="inks-head">
-    <div class="wrap grid">
-      <p class="chapter__num" aria-hidden="true">VI</p>
-      <h2 class="chapter__head" id="inks-head">Ink chart</h2>
-      <p class="standfirst">Four-colour comics had a fixed palette, so the costumes were designed around what the presses could actually hold.</p>
-
-      <ul class="swatches">
-        <li style="--chip:#c9202a"><span class="chip"></span><b>Suit red</b><code>#C9202A</code><p>Sits on newsprint without bleeding. Every red on this page is a tint of it.</p></li>
-        <li style="--chip:#16357f"><span class="chip"></span><b>Web blue</b><code>#16357F</code><p>Dark enough that Ditko could ink the webbing straight over it in black.</p></li>
-        <li style="--chip:#14131a"><span class="chip"></span><b>Symbiote black</b><code>#14131A</code><p>A costume that costs the colourist nothing. Accountancy, disguised as menace.</p></li>
-        <li style="--chip:#e03a3e"><span class="chip"></span><b>Morales red</b><code>#E03A3E</code><p>Red on black instead of red on blue. Reads at thumbnail size, which is why it works on screens.</p></li>
-        <li style="--chip:#c8a24a"><span class="chip"></span><b>Iron gold</b><code>#C8A24A</code><p>The armoured suit. Included for completeness, not affection.</p></li>
-        <li style="--chip:#f2ece0"><span class="chip chip--pale"></span><b>Newsprint</b><code>#F2ECE0</code><p>Not white. Never was. The background of this page is groundwood paper, aged about a week.</p></li>
-      </ul>
+      <div class="faq">
+        <details name="faq">
+          <summary>Do we need a sidewalk shed?</summary>
+          <div><p>Usually not. A shed is required when there is overhead work over a public way for an extended period; rope access drops a small exclusion zone at the base of the working strip and moves it along with the crew. On most buildings that means cones, a banksman and about four metres of sidewalk, for the hours we are actually above it. If the DOB requires a shed for your job we will tell you at survey, before you have paid us anything.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Are you insured, and can our managing agent be named?</summary>
+          <div><p>$5M general liability, $2M excess, workers' compensation and disability in force. Certificates go out the same working day and we will name your managing agent and ownership entity as additional insured at no charge. If your policy needs specific wording, send it and we'll take it to our broker rather than argue about it.</p></div>
+        </details>
+        <details name="faq">
+          <summary>What happens when the weather turns?</summary>
+          <div><p>We stand down above 25 mph sustained wind at roof level, in lightning within ten miles, and when there is ice on the parapet. The decision is the Level 3 supervisor's and it is not negotiable from the ground. You are not billed for a day we did not work, and we will be back inside a week.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Can you work while the building is occupied?</summary>
+          <div><p>Almost always. We work one elevation at a time, top-down, between 07:00 and 15:00, so three sides of your building are unaffected on any given day. We supply a tenant notice letter you can put out a week ahead; the only real request we make is that blinds stay down on the working elevation, for everyone's sake.</p></div>
+        </details>
+        <details name="faq">
+          <summary>How far ahead do we need to book?</summary>
+          <div><p>Six to eight weeks between March and June, because that is when every building in the city remembers its windows. Two weeks in January. Emergency retrieval is a different queue and does not care what month it is.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Do you file the FISP report?</summary>
+          <div><p>No. Filing is the QEWI's job — a licensed engineer or registered architect with the right qualification — and we are neither. We do the hands-on inspection at rope, produce the photographic and mapped evidence, and hand it to them. If you don't have a QEWI we will give you three names and no opinion about which to use.</p></div>
+        </details>
+      </div>
     </div>
   </section>
 
-  <div class="wrap"><hr class="rule rule--double"></div>
+  <section class="section section--survey" id="survey">
+    <div class="shell survey">
+      <div class="survey__intro">
+        <p class="section__num">08</p>
+        <h2>Book a roof survey</h2>
+        <p>Forty-five minutes, no charge, no obligation, anywhere inside our coverage area. You get a written scope and a number within three working days.</p>
+        <dl class="survey__facts">
+          <div><dt>Office</dt><dd>20 Ingram Street<br>Forest Hills, NY 11375</dd></div>
+          <div><dt>Telephone</dt><dd><a href="tel:+17185550162">(718) 555-0162</a><br>24 hrs for retrieval</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:survey@parkeraccess.example">survey@parkeraccess.example</a></dd></div>
+          <div><dt>Reply time</dt><dd>One working day, every time</dd></div>
+        </dl>
+      </div>
 
-  <section class="chapter chapter--notes" id="notes" aria-labelledby="notes-head">
-    <div class="wrap grid">
-      <h2 class="notes__head" id="notes-head">Notes</h2>
-      <ol class="notes">
-        <li id="note-1">Cover-dated August 1962, on sale that summer at twelve cents for thirty-six pages. The Spider-Man story runs eleven; the balance is anthology filler. <a href="#ref-1" class="backref">&#8617;</a></li>
-        <li id="note-2">The line is a closing narration box. Later retellings hand it to Ben as dialogue, and it has been quoted that way so often that the original reads as the misquote. <a href="#ref-2" class="backref">&#8617;</a></li>
-        <li id="note-3">The comics have never been consistent. The 2004 <cite>Official Handbook</cite> entry says the webbing powders after two hours; earlier stories say one. Treat any of it as a plot device with a stated tolerance. <a href="#ref-3" class="backref">&#8617;</a></li>
-        <li id="note-4">Full appearance in #361; a cameo lands one issue earlier, in #360, which collectors will tell you about at length. <a href="#ref-4" class="backref">&#8617;</a></li>
-        <li id="note-5">The black-costume design was submitted by a reader, Randy Schueller, and bought by Marvel for a small flat fee before being reworked in-house. <a href="#ref-5" class="backref">&#8617;</a></li>
-      </ol>
+      <form class="survey__form" id="survey-form" novalidate>
+        <p class="field field--wide">
+          <label for="f-building">Building address <span class="req">required</span></label>
+          <input type="text" id="f-building" name="building" required autocomplete="street-address" placeholder="e.g. 411 Hudson Street, New York">
+          <span class="field__error" data-error-for="f-building"></span>
+        </p>
+        <p class="field">
+          <label for="f-name">Your name <span class="req">required</span></label>
+          <input type="text" id="f-name" name="name" required autocomplete="name">
+          <span class="field__error" data-error-for="f-name"></span>
+        </p>
+        <p class="field">
+          <label for="f-role">Your role</label>
+          <select id="f-role" name="role">
+            <option>Property manager</option>
+            <option>Resident manager / super</option>
+            <option>Owner or board member</option>
+            <option>Engineer or architect</option>
+            <option>General contractor</option>
+            <option>Something else</option>
+          </select>
+        </p>
+        <p class="field">
+          <label for="f-email">Email <span class="req">required</span></label>
+          <input type="email" id="f-email" name="email" required autocomplete="email">
+          <span class="field__error" data-error-for="f-email"></span>
+        </p>
+        <p class="field">
+          <label for="f-phone">Phone</label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+        </p>
+        <p class="field">
+          <label for="f-storeys">Storeys</label>
+          <input type="number" id="f-storeys" name="storeys" min="1" max="130" inputmode="numeric">
+        </p>
+        <p class="field">
+          <label for="f-work">What you need</label>
+          <select id="f-work" name="work">
+            <option>Façade &amp; glass cleaning</option>
+            <option>FISP inspection support</option>
+            <option>Repairs at height</option>
+            <option>Emergency retrieval or standby</option>
+            <option>Not sure — that's what the survey is for</option>
+          </select>
+        </p>
+        <p class="field field--wide">
+          <label for="f-notes">Anything we should know</label>
+          <textarea id="f-notes" name="notes" rows="4" placeholder="Existing anchors, landmark status, a leak you've been chasing, the date your FISP cycle closes."></textarea>
+        </p>
+        <div class="survey__submit">
+          <button class="btn btn--solid btn--lg" type="submit">Request the survey</button>
+          <p class="survey__small">We reply within one working day. We don't sell your details, and there is no newsletter to escape from.</p>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
-
+</div>
 </main>
 
-<footer class="colophon">
-  <div class="wrap">
-    <hr class="rule rule--heavy">
-    <div class="colophon__grid">
-      <div>
-        <h2>Colophon</h2>
-        <p>Set in Archivo for the display sizes, Newsreader for text, and Courier Prime for anything that would have been typed. Composed as a single page with no framework, no build step and no photographs: the web in the header is a spring simulation drawn to a canvas at load, the nameplate and the spider are hand-cut SVG, the headline is screened through an SVG halftone pattern, and the paper grain and the off-register plates are CSS.</p>
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <p class="footer__name">Parker Access Co.</p>
+        <p>Rope access, façade cleaning and inspection support. Working the outside of New York buildings since 1962.</p>
+        <p class="footer__addr">20 Ingram Street, Forest Hills, NY 11375<br><a href="tel:+17185550162">(718) 555-0162</a><br><a href="mailto:survey@parkeraccess.example">survey@parkeraccess.example</a></p>
       </div>
       <div>
-        <h2>Corrections</h2>
-        <p>Cover dates are taken from the indicia and will disagree with your shelf. Anything else that is wrong here is wrong on purpose only about half the time; the rest is an invitation to open an issue.</p>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="#services">Façade &amp; glass cleaning</a></li>
+          <li><a href="#services">FISP inspection support</a></li>
+          <li><a href="#services">Repairs at height</a></li>
+          <li><a href="#services">Emergency retrieval</a></li>
+        </ul>
       </div>
       <div>
-        <h2>Rights</h2>
-        <p>Spider-Man, the <cite>Daily Bugle</cite> and every character named above are the property of Marvel Characters, Inc. This is an unofficial reference page made by a reader, not affiliated with or endorsed by Marvel or Disney. No artwork has been reproduced.</p>
+        <h2>Areas</h2>
+        <ul>
+          <li>Forest Hills &amp; Rego Park</li>
+          <li>Long Island City &amp; Astoria</li>
+          <li>Midtown &amp; Downtown</li>
+          <li>Brooklyn &amp; DUMBO</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="#crew">The crew</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#survey">Book a survey</a></li>
+        </ul>
       </div>
     </div>
-    <p class="colophon__foot">
-      <span>Twelve Cents &middot; Vol. I, No. 15</span>
-      <span class="colophon__mark" aria-hidden="true">&#9670;</span>
-      <span>Forest Hills, N.Y. &middot; Price 12&cent;</span>
-    </p>
+
+    <div class="footer__legal">
+      <p>NYC DCWP Lic. #1962-AF · IRATA member company · $5M general liability · Workers' compensation in force</p>
+      <p class="footer__disclaimer">Parker Access Co. is a fictional company, built as a web design exercise. Spider-Man and related characters are the property of Marvel Characters, Inc.; this page is unofficial, unaffiliated and reproduces no artwork. Telephone numbers, licence numbers, prices and reviews are invented, and the survey form sends nothing anywhere.</p>
+    </div>
   </div>
 </footer>
 
-<script src="assets/js/web-canvas.js" defer></script>
-<script src="assets/js/paper.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

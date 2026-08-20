@@ -1,66 +1,99 @@
-# Twelve Cents
+# Parker Access Co.
 
-A one-page field guide to Spider-Man, set as a newsprint broadsheet. Named for
-the cover price of *Amazing Fantasy* #15, which is where all of this starts.
+A single-page site for a rope access and façade contractor in Queens. The
+company is fictional — it's Spider-Man, running a business — but everything
+structurally is what a real trade services company needs: services with
+prices, a process, a coverage table, proof, a working estimator, a survey
+form and a footer with licence numbers on it.
 
 Open `index.html`. There is no build step.
 
-## What's in it
+## Why it's built this way
 
-The origin as it was actually printed (eleven pages, in an anthology that had
-already been cancelled), the web-shooters written up as a spec sheet, a sortable
-ledger of sixteen rogues with first appearances and cover dates, a chronology of
-key issues, the credits, and an ink chart. Footnotes at the bottom, because a
-few of the well-known facts are wrong in interesting ways — the responsibility
-line is a caption, not something Uncle Ben says.
+The brief was a website that doesn't read as machine-generated. The failure
+mode isn't ugliness, it's genericness — a hero that could sit above any
+product, three identical feature cards, and copy that never commits to a
+number. So the whole page is organised around one rule: **say specific
+things, and build the specific thing that says them.**
 
-## How it's built
+In practice that meant:
 
-Plain HTML, one stylesheet, two small scripts. No framework, no bundler, no
-dependencies, no images.
+**Publish real numbers.** Prices by building height, drop counts, response
+times per neighbourhood, wind limits, insurance figures, booking lead times
+by season. A site that names a price is a site somebody had to think about.
 
-- **`index.html`** — all the content. Works completely with JavaScript off.
-- **`assets/css/twelve-cents.css`** — the whole design, sectioned by comment.
-- **`assets/css/fonts.css`** — self-hosted `@font-face` rules.
-- **`assets/js/web-canvas.js`** — the web in the header. Verlet points with
-  distance constraints, laid down one strand at a time on load. The pointer
-  tugs at nearby strands and they settle back.
-- **`assets/js/paper.js`** — edition switch, table sorting, section marking,
-  and one reveal. All of it is enhancement; delete the file and the page still
-  reads.
+**Say what you don't do.** There's a black box in the services section
+listing the work we turn away, and the FAQ admits we can't file your FISP
+report because we're not the engineer. Refusals are the least fakeable thing
+on a business site.
 
-Some notes on decisions, in case they're useful:
+**Let the tool actually work.** The estimator on the pricing section runs the
+same arithmetic the survey sheet does — a drop is one full-height descent, a
+clean is priced per storey-drop with an efficiency curve because you only rig
+once — and its output lands inside the published price bands. Ask it about
+repairs and it refuses to give a number, which is the honest answer.
 
-**The nameplate and the headline are SVG, not styled text.** A masthead has to
-fill the measure exactly at every width, and a webfont's real metrics never
-match the fallback's. Setting them as `<text>` with `textLength` and
-`lengthAdjust="spacingAndGlyphs"` inside a `viewBox` means they scale to the
-column and can't overflow, whichever font ends up loading.
+**One custom drawing, not stock photography.** The hero is a technical
+elevation of a rigged tower: window grid, dimension line, annotated anchors,
+exclusion zone, scale bar. It's generated to exact coordinates rather than
+drawn by eye, and the Open Graph card reuses the same SVG so the two can
+never drift apart. There are no photographs anywhere, which is a deliberate
+choice — see *Swapping in real content* below.
 
-**The halftone is an SVG `<pattern>`,** so the dot screen scales with the word
-instead of turning into a checkerboard at small sizes. The blue copy sitting a
-few units off behind it is a plate out of register, which is what four-colour
-newsprint looked like when the press was running fast.
+**A device that belongs to this business.** A rope runs down the left margin
+of the page with a numbered anchor at every section, and a descender that
+rides down it as you scroll. It's a rope access company. On any other site
+it would be decoration; here it's the product.
 
-**Fonts are self-hosted** (latin subsets only, ~430 KB) so the page makes no
-third-party requests and the type never swaps in late.
+**Type as a system, not a font pairing.** Three cuts of one superfamily —
+IBM Plex Sans Condensed for display, Plex Sans for reading, Plex Mono for
+every number and technical label. Numbers are tabular throughout. Self-hosted
+latin subsets, so no third-party requests and no late swap.
 
-**Late edition** is the dark mode. It's a full palette swap, stored in
-`localStorage` and applied by an inline script before first paint.
+**A voice with a point of view.** Plain, blunt, occasionally dry. The
+testimonial section includes a one-star review, with the owner's reply
+underneath.
 
-There's a print stylesheet. It prints reasonably, which felt like the least a
-newspaper could do.
+## Files
 
-## Accessibility
+- `index.html` — the whole page. Complete and usable with JavaScript off.
+- `assets/css/site.css` — the design, sectioned by comment.
+- `assets/css/fonts.css` — self-hosted `@font-face` rules.
+- `assets/js/site.js` — mobile nav, the rope, the estimator, form validation,
+  section marking, one reveal. All enhancement; nothing here is load-bearing.
+- `assets/img/og.png` — 1200×630 share card, rendered from the site's own SVG.
+- `attempts/01-twelve-cents/` — an earlier attempt at the same brief, done as
+  an editorial newsprint piece. Kept for comparison.
 
-Semantic landmarks and headings, a skip link, visible focus rings, `aria-sort`
-and a live region on the sortable table, AA contrast throughout both editions,
-and `prefers-reduced-motion` honoured — with motion off the web is solved and
-drawn once, statically, and nothing else moves.
+## Swapping in real content
+
+For an actual client, three things change and nothing else has to:
+
+1. **Photographs.** This build uses none, because generated or stock imagery
+   is the single loudest tell. A real contractor has photographs of their own
+   crews on real buildings, and those go in the hero and the crew section,
+   replacing the elevation drawing and the monogram tiles. Keep the drawing
+   as a supporting diagram — it explains the method better than a photo does.
+2. **The numbers.** Prices, response times, insurance values, licence numbers
+   and the estimator's rate constants are all invented and all in obvious
+   places. The estimator's model is documented in a comment above it.
+3. **The JSON-LD block** in `<head>`, which describes the business to search
+   engines and needs real address, hours and service data.
+
+## Checks it passes
+
+One `<h1>`, no skipped heading levels, a real `<label for>` on every control,
+one each of the banner/main/footer/nav landmarks, `aria-invalid` and per-field
+messages on the form with focus moved to the first bad field, `aria-expanded`
+on the mobile menu with Escape to close, a `<title>` on the drawing, AA
+contrast throughout including the reds on the dark bands, and
+`prefers-reduced-motion` honoured — the rope stops riding and nothing fades
+in. Tested at thirteen viewport widths from 320 px up.
 
 ## Rights
 
-Spider-Man, the *Daily Bugle* and every character named here belong to Marvel
-Characters, Inc. This is an unofficial fan page and reproduces no artwork; the
-spider mark and the web are drawn from scratch. The code is MIT. The fonts —
-Archivo, Newsreader and Courier Prime — are under the SIL Open Font License 1.1.
+Parker Access Co. is fictional. Spider-Man and related characters are the
+property of Marvel Characters, Inc.; this is an unofficial design exercise
+and reproduces no artwork. Phone numbers, licence numbers, prices and reviews
+are invented, and the form sends nothing anywhere. IBM Plex is licensed under
+the SIL Open Font License 1.1. The code is MIT.
