@@ -1,0 +1,53 @@
+/* Self-hosted webfonts. Latin subsets only, pulled from Google Fonts and
+   served from this repo so the page makes no third-party requests and the
+   type never swaps in late. Archivo and Newsreader are variable.
+   All three are licensed under the SIL Open Font License 1.1. */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('../fonts/archivo-normal-400-900.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/courier-prime-italic-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/courier-prime-normal-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/courier-prime-normal-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url('../fonts/newsreader-italic-200-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../fonts/newsreader-normal-200-800.woff2') format('woff2');
+}
